@@ -1,0 +1,6 @@
+{
+  "name": "Saltline Builders — Cliff House",
+  "description": "Custom coastal homes built for cliffside living, from architectural survey to finished modern villa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,6 @@
+{
+  "name": "DNA Builders",
+  "description": "Serving residential and agricultural sectors in southwest Ontario since 2022. Based in Mitchell, ON, Canada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

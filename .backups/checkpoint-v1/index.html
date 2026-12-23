@@ -1,0 +1,2491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltline Builders — Cliff House</title>
+<meta name="description" content="Custom coastal homes built for cliffside living, from architectural survey to finished modern villa.">
+<meta property="og:title" content="Saltline Builders — Cliff House">
+<meta property="og:description" content="Custom coastal homes built for cliffside living, from architectural survey to finished modern villa.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&display=swap">
+<style>
+:root{
+  --sand:#EDE3D8;
+  --mist:#D6E0E5;
+  --acc:#C07A58;
+  --ink:#2A211B;
+  --dark:#15120F;
+  --lt:#F2EEE8;
+  --grey:#8E8277;
+  --u:min(calc(100vw / 1440), calc(100vh / 900));
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
+html,body{
+  background:var(--dark);
+  color:var(--lt);
+  font-family:'Inter Tight',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:clip;
+}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto !important}
+
+/* Navigation */
+.zenith-nav-wrap{
+  position:fixed;
+  top:18px;
+  left:0;
+  right:0;
+  z-index:50;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 36px;
+  pointer-events:none;
+  opacity:0;
+  transform:translateY(-8px);
+  transition:opacity .75s var(--ease),transform .75s var(--ease);
+}
+.zenith-nav-wrap.in{
+  opacity:1;
+  transform:none;
+}
+.zenith-brand{
+  position:absolute;
+  left:36px;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  color:var(--lt);
+  pointer-events:auto;
+  text-shadow:0 2px 12px rgba(0,0,0,.35);
+  transition:opacity .25s;
+}
+.zenith-brand:hover{opacity:.88}
+.zenith-brand svg{
+  width:34px;
+  height:21px;
+  color:#D8B68F;
+  flex-shrink:0;
+  display:block;
+}
+.zenith-brand-txt{
+  display:flex;
+  flex-direction:column;
+  line-height:1.1;
+}
+.zenith-brand-txt b{
+  font-size:16px;
+  font-weight:500;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+}
+.zenith-brand-txt span{
+  margin-top:2px;
+  font-size:7.5px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:rgba(242,238,232,.72);
+}
+
+nav.pill{
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  gap:2px;
+  background:rgba(24,20,17,.68);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(242,238,232,.16);
+  box-shadow:0 12px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,244,230,.08);
+  border-radius:999px;
+  padding:5px 5px 5px 14px;
+  color:var(--lt);
+  font-size:12.5px;
+  white-space:nowrap;
+}
+nav.pill svg{
+  width:22px;
+  height:14px;
+  margin-right:10px;
+  color:#D8B68F;
+  flex-shrink:0;
+  display:block;
+}
+nav.pill a.nl{
+  position:relative;
+  padding:7px 14px;
+  opacity:.78;
+  transition:opacity .25s,color .25s;
+}
+nav.pill a.nl::after{
+  content:'';
+  position:absolute;
+  left:14px;
+  right:14px;
+  bottom:3px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#DFC2A0,transparent);
+  opacity:0;
+  transform:scaleX(.5);
+  transition:opacity .25s,transform .25s var(--ease);
+}
+nav.pill a.nl:hover{
+  opacity:1;
+  color:#FFF7EE;
+}
+nav.pill a.nl:hover::after{
+  opacity:.85;
+  transform:scaleX(1);
+}
+nav.pill a.qbtn{
+  margin-left:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  background:linear-gradient(135deg,#DFC2A0 0%,#C7A178 100%);
+  color:#1C1510;
+  border:1px solid rgba(255,245,232,.28);
+  border-radius:999px;
+  padding:7px 16px;
+  font-weight:500;
+  transition:filter .25s,transform .25s var(--ease);
+}
+nav.pill a.qbtn:hover{
+  filter:brightness(1.06);
+}
+
+/* Shared reveal & type primitives */
+.eyebrow{
+  font-size:calc(11 * var(--u));
+  letter-spacing:.32em;
+  text-transform:uppercase;
+  color:rgba(242,238,232,.62);
+}
+.acc{color:var(--acc)}
+.dim{color:rgba(242,238,232,.55)}
+
+.ch{
+  display:inline-block;
+  white-space:pre;
+  opacity:0;
+  filter:blur(8px);
+}
+.ch.in{
+  opacity:1;
+  filter:blur(0);
+  transition:opacity .18s ease-out,filter .18s ease-out;
+}
+.fadeup{
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .45s var(--ease),transform .45s var(--ease);
+}
+.fadeup.in{
+  opacity:1;
+  transform:none;
+}
+.ln{
+  display:block;
+  overflow:hidden;
+  padding-bottom:.06em;
+  margin-bottom:-.06em;
+}
+.ln > span{
+  display:block;
+  transform:translateY(105%);
+  transition:transform .9s var(--ease);
+}
+.rv.in .ln > span{transform:none}
+.rv.in .ln:nth-child(2) > span{transition-delay:.05s}
+.rv.in .ln:nth-child(3) > span{transition-delay:.1s}
+
+/* Hero */
+#hero{
+  position:relative;
+  height:330vh;
+  background:var(--sand);
+  color:var(--ink);
+}
+#hero .stick{
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:hidden;
+}
+#hero .media{
+  position:absolute;
+  inset:0;
+}
+#heroPlate,#heroCv{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:72% 50%;
+  display:block;
+}
+#heroCv{
+  opacity:0;
+  pointer-events:none;
+}
+/* Zenith post-animation atmospheric & lighting enhancement layer */
+#zenithLight{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+.zenith-atmo{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  opacity:0;
+  transition:opacity .65s var(--ease);
+}
+.zenith-atmo::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 68% 64% at 10% 48%, rgba(255,196,124,.22) 0%, rgba(237,184,126,.08) 44%, transparent 74%),
+    linear-gradient(180deg, rgba(22,24,28,.22) 0%, transparent 28%, transparent 74%, rgba(16,13,11,.34) 100%);
+  mix-blend-mode:soft-light;
+}
+.zenith-atmo::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(270deg, rgba(237,227,216,.58) 0%, rgba(237,227,216,.34) 30%, rgba(237,227,216,0) 56%);
+}
+
+.scrimL{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  background:linear-gradient(90deg,rgba(237,227,216,.9) 0%,rgba(237,227,216,.78) 30%,rgba(237,227,216,0) 50%);
+}
+.scrim{
+  display:none;
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:62%;
+  pointer-events:none;
+  z-index:1;
+  background:linear-gradient(0deg,rgba(237,227,216,.95) 0%,rgba(237,227,216,.9) 48%,rgba(237,227,216,0) 100%);
+}
+#cells{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:4;
+}
+
+.copy{
+  position:absolute;
+  left:calc(100 * var(--u));
+  top:calc(330 * var(--u));
+  width:calc(560 * var(--u));
+  z-index:2;
+}
+.copy p.s{
+  font-size:calc(14.5 * var(--u));
+  line-height:1.62;
+  color:var(--grey);
+  max-width:calc(330 * var(--u));
+  margin-bottom:calc(46 * var(--u));
+}
+.copy h1.split{
+  font-weight:300;
+  font-size:calc(62 * var(--u));
+  line-height:1.12;
+  letter-spacing:-.025em;
+}
+.copy h1.split .l1{
+  display:block;
+  color:#8B7F74;
+}
+.copy h1.split .l2{
+  display:block;
+  color:var(--ink);
+  font-weight:500;
+}
+.copyB{
+  left:auto;
+  right:calc(90 * var(--u));
+  top:calc(275 * var(--u));
+  width:calc(620 * var(--u));
+  text-align:right;
+  pointer-events:none;
+}
+.copyB.on{pointer-events:auto}
+.z-kicker{
+  display:inline-flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:calc(14 * var(--u));
+  margin-bottom:calc(18 * var(--u));
+  font-size:calc(10.5 * var(--u));
+  font-weight:500;
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  color:rgba(42,33,27,.8);
+}
+.z-kicker::before{
+  content:'';
+  width:calc(56 * var(--u));
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(168,104,68,.75));
+}
+.copyB h1.split .l1{
+  color:#5E5247;
+  font-weight:300;
+}
+.copyB h1.split .l2{
+  font-weight:600;
+  color:var(--ink);
+}
+.copyB .w-acc{
+  color:#A86844;
+}
+.copyB p.s{
+  margin-left:auto;
+  margin-top:calc(22 * var(--u));
+  margin-bottom:0;
+  max-width:calc(420 * var(--u));
+  color:rgba(42,33,27,.78);
+}
+.copyB .cta{
+  margin-top:calc(30 * var(--u));
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:calc(14 * var(--u));
+  font-size:calc(13.5 * var(--u));
+}
+.cta .btn{
+  background:var(--ink);
+  color:var(--sand);
+  border-radius:999px;
+  padding:calc(12 * var(--u)) calc(22 * var(--u));
+  font-weight:500;
+}
+.cta .z-btn-primary{
+  display:inline-flex;
+  align-items:center;
+  gap:calc(10 * var(--u));
+  background:linear-gradient(180deg,#2D231C 0%,#17120E 100%);
+  color:#F6EFE6;
+  border:1px solid rgba(226,193,156,.38);
+  box-shadow:0 10px 28px rgba(192,122,88,.28),0 0 18px rgba(226,193,156,.2),inset 0 1px 0 rgba(255,240,222,.16);
+  padding:calc(13 * var(--u)) calc(24 * var(--u));
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s;
+}
+.cta .z-btn-primary:hover{
+  transform:translateY(-1px);
+  border-color:rgba(226,193,156,.62);
+  box-shadow:0 12px 32px rgba(192,122,88,.38),0 0 24px rgba(226,193,156,.28),inset 0 1px 0 rgba(255,240,222,.24);
+}
+.cta .z-btn-secondary{
+  display:inline-flex;
+  align-items:center;
+  gap:calc(10 * var(--u));
+  background:rgba(237,227,216,.52);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  color:var(--ink);
+  border:1px solid rgba(42,33,27,.22);
+  border-radius:999px;
+  padding:calc(12 * var(--u)) calc(22 * var(--u));
+  font-weight:500;
+  transition:background .25s,border-color .25s,transform .25s var(--ease);
+}
+.cta .z-btn-secondary:hover{
+  background:rgba(237,227,216,.76);
+  border-color:rgba(42,33,27,.38);
+  transform:translateY(-1px);
+}
+.cta .z-play-ic{
+  width:calc(20 * var(--u));
+  height:calc(20 * var(--u));
+  border-radius:50%;
+  background:rgba(42,33,27,.14);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.cta .z-play-ic svg{
+  width:calc(9 * var(--u));
+  height:calc(9 * var(--u));
+  display:block;
+}
+
+/* Bottom floating glass info bar */
+.zenith-bar{
+  position:absolute;
+  left:50%;
+  bottom:calc(28 * var(--u));
+  transform:translateX(-50%) translateY(14px);
+  width:min(calc(1100 * var(--u)), calc(100vw - 80 * var(--u)));
+  z-index:3;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  align-items:center;
+  background:rgba(24,20,17,.68);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(242,238,232,.16);
+  box-shadow:0 16px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(223,194,160,.18);
+  border-radius:calc(16 * var(--u));
+  padding:calc(14 * var(--u)) calc(12 * var(--u));
+  color:var(--lt);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .7s var(--ease),transform .7s var(--ease);
+}
+.zenith-bar.in{
+  opacity:1;
+  transform:translateX(-50%) translateY(0);
+  pointer-events:auto;
+}
+.zenith-bar-item{
+  display:flex;
+  align-items:center;
+  gap:calc(13 * var(--u));
+  padding:calc(4 * var(--u)) calc(18 * var(--u));
+}
+.zenith-bar-item + .zenith-bar-item{
+  border-left:1px solid rgba(242,238,232,.14);
+}
+.zenith-bar-item svg{
+  width:calc(22 * var(--u));
+  height:calc(22 * var(--u));
+  color:#D9B68E;
+  flex-shrink:0;
+}
+.zenith-bar-item span{
+  font-size:calc(12.5 * var(--u));
+  line-height:1.35;
+  font-weight:400;
+  color:rgba(242,238,232,.92);
+}
+
+/* Services (Specialties) */
+#proof{
+  padding:calc(180 * var(--u)) calc(100 * var(--u)) calc(90 * var(--u));
+}
+#proof .srv-kicker{
+  margin-bottom:calc(18 * var(--u));
+  color:var(--acc);
+}
+#proof .top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:40px;
+}
+#proof h2{
+  font-weight:400;
+  font-size:calc(64 * var(--u));
+  line-height:1.05;
+  letter-spacing:-.03em;
+}
+#proof .top p{
+  max-width:calc(400 * var(--u));
+  font-size:calc(14.5 * var(--u));
+  line-height:1.62;
+  color:rgba(242,238,232,.66);
+}
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:calc(22 * var(--u));
+  margin-top:calc(64 * var(--u));
+}
+.srv-card{
+  display:flex;
+  flex-direction:column;
+}
+.srv-media{
+  position:relative;
+  aspect-ratio:4 / 3;
+  border-radius:calc(12 * var(--u));
+  overflow:hidden;
+  background:#201b17;
+  border:1px solid rgba(242,238,232,.14);
+}
+.srv-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .65s var(--ease);
+}
+.srv-card:hover .srv-media img{
+  transform:scale(1.04);
+}
+.srv-meta{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  margin-top:calc(16 * var(--u));
+}
+.srv-num{
+  font-size:calc(10.5 * var(--u));
+  letter-spacing:.22em;
+  color:var(--acc);
+  font-variant-numeric:tabular-nums;
+}
+.srv-card h3{
+  font-weight:500;
+  font-size:calc(20 * var(--u));
+  line-height:1.2;
+  letter-spacing:-.015em;
+  color:var(--lt);
+}
+.srv-card p{
+  margin-top:calc(8 * var(--u));
+  font-size:calc(13 * var(--u));
+  line-height:1.55;
+  color:rgba(242,238,232,.58);
+}
+
+/* Gallery */
+#gallery{position:relative}
+#gallery .stick{
+  position:sticky;
+  top:0;
+  height:100vh;
+  overflow:hidden;
+  perspective:1400px;
+}
+#gallery .track{
+  position:absolute;
+  inset:0;
+  transform-style:preserve-3d;
+}
+.slide{
+  position:absolute;
+  top:0;
+  left:0;
+  width:80vw;
+  height:100%;
+  will-change:transform;
+}
+.slide .txt{
+  position:absolute;
+  left:8vw;
+  top:50%;
+  transform:translateY(-50%);
+  width:27vw;
+}
+.slide h3{
+  font-weight:500;
+  font-size:calc(64 * var(--u));
+  line-height:.98;
+  letter-spacing:-.02em;
+  text-transform:uppercase;
+  margin:calc(18 * var(--u)) 0 calc(30 * var(--u));
+  min-height:1.96em;
+}
+.slide hr{
+  border:0;
+  border-top:1px solid rgba(242,238,232,.18);
+  margin-bottom:calc(22 * var(--u));
+}
+.slide p{
+  font-size:calc(14 * var(--u));
+  line-height:1.6;
+  color:rgba(242,238,232,.66);
+  max-width:calc(330 * var(--u));
+}
+.slide .more{
+  display:inline-block;
+  margin-top:calc(34 * var(--u));
+  font-size:calc(11 * var(--u));
+  letter-spacing:.26em;
+  border-bottom:1px solid rgba(242,238,232,.4);
+  padding-bottom:4px;
+}
+.slide .card{
+  position:absolute;
+  left:41vw;
+  top:50%;
+  transform:translateY(-50%);
+  width:44vw;
+  height:min(62vh,34vw);
+  border-radius:calc(14 * var(--u));
+  overflow:hidden;
+  background:#222;
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+  background-repeat:no-repeat;
+  will-change:transform;
+}
+.slide .card img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.prog{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:2px;
+  background:rgba(242,238,232,.08);
+  z-index:5;
+}
+.prog > i{
+  display:block;
+  height:100%;
+  width:0%;
+  background:var(--acc);
+}
+.gal-arr{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:rgba(242,238,232,.7);
+  z-index:5;
+  transition:opacity .25s,color .25s;
+}
+.gal-arr:hover{color:var(--lt)}
+.gal-arr.off{opacity:.22;pointer-events:none}
+.gal-arr.prev{left:2vw}
+.gal-arr.next{right:2vw}
+
+/* Process */
+#process{
+  border-top:1px solid rgba(242,238,232,.1);
+}
+.pintro{
+  padding:calc(170 * var(--u)) calc(100 * var(--u)) calc(40 * var(--u));
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:40px;
+}
+.pintro h2{
+  font-weight:400;
+  font-size:calc(60 * var(--u));
+  line-height:1.06;
+  letter-spacing:-.03em;
+}
+.pintro p{
+  max-width:calc(340 * var(--u));
+  font-size:calc(14 * var(--u));
+  line-height:1.6;
+  color:rgba(242,238,232,.6);
+}
+.proc{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  padding:0 calc(100 * var(--u));
+}
+.stage{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  max-width:calc(460 * var(--u));
+}
+.badgeRow{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.badgeRow b{
+  background:var(--acc);
+  color:var(--dark);
+  font-weight:600;
+  font-size:calc(12 * var(--u));
+  padding:4px 7px;
+  border-radius:3px;
+  line-height:1;
+}
+.stage h3{
+  font-weight:500;
+  font-size:calc(46 * var(--u));
+  line-height:1.08;
+  letter-spacing:-.025em;
+  margin:calc(22 * var(--u)) 0;
+}
+.stage p{
+  font-size:calc(14.5 * var(--u));
+  line-height:1.62;
+  color:rgba(242,238,232,.66);
+}
+.stage ul{
+  list-style:none;
+  margin-top:calc(22 * var(--u));
+}
+.stage li{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:calc(11 * var(--u));
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:rgba(242,238,232,.75);
+  padding:calc(7 * var(--u)) 0;
+}
+.stage li::before{
+  content:'';
+  width:22px;
+  height:1px;
+  background:var(--acc);
+  flex-shrink:0;
+}
+.pcol{position:relative}
+.pcard{
+  position:sticky;
+  top:calc(50vh - min(30vh,19vw));
+  height:min(60vh,38vw);
+  border-radius:calc(14 * var(--u));
+  overflow:hidden;
+  margin-left:calc(40 * var(--u));
+  background:#222;
+}
+.pcard .lay{
+  position:absolute;
+  inset:0;
+  background-repeat:no-repeat;
+}
+.pcard .lay.wipe{
+  clip-path:inset(0 0 0 100%);
+  transition:clip-path .36s cubic-bezier(.65,0,.35,1);
+}
+.pcard .lay.wipe.go{
+  clip-path:inset(0 0 0 0);
+}
+.pcard .cap{
+  position:absolute;
+  left:calc(18 * var(--u));
+  bottom:calc(18 * var(--u));
+  z-index:3;
+  background:rgba(21,18,15,.82);
+  border-radius:calc(8 * var(--u));
+  padding:calc(9 * var(--u)) calc(14 * var(--u));
+  font-size:calc(10.5 * var(--u));
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  line-height:1.5;
+  color:var(--lt);
+}
+
+/* Strip and band */
+.strip{
+  height:calc(14 * var(--u));
+  background:var(--sand);
+}
+#band{
+  position:relative;
+  height:100vh;
+  overflow:hidden;
+  background:#1d1a1a;
+  clip-path:inset(0);
+}
+#band .img{
+  position:fixed;
+  left:0;
+  right:0;
+  top:-5vh;
+  height:110vh;
+  background-size:cover;
+  background-position:62% 50%;
+  will-change:transform;
+}
+#band .shade{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(10,9,9,.45),rgba(10,9,9,0) 55%),
+    linear-gradient(0deg,rgba(10,9,9,.4),rgba(10,9,9,0) 45%);
+}
+#band .wash{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:var(--sand);
+  opacity:.55;
+}
+#band h2{
+  position:absolute;
+  left:calc(100 * var(--u));
+  bottom:calc(80 * var(--u));
+  font-weight:500;
+  font-size:calc(92 * var(--u));
+  line-height:.98;
+  letter-spacing:-.03em;
+  text-transform:uppercase;
+  color:var(--lt);
+  z-index:2;
+}
+#band .st{
+  position:absolute;
+  right:calc(100 * var(--u));
+  bottom:calc(86 * var(--u));
+  text-align:right;
+  z-index:2;
+}
+#band .st b{
+  display:block;
+  font-weight:500;
+  font-size:calc(40 * var(--u));
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+}
+#band .st span{
+  display:block;
+  margin-top:6px;
+  font-size:calc(10.5 * var(--u));
+  letter-spacing:.26em;
+  text-transform:uppercase;
+  opacity:.7;
+}
+
+/* Small screens */
+@media (max-width:820px), (orientation:portrait){
+  :root{--u:calc(100vw / 760)}
+  .zenith-nav-wrap{
+    top:10px;
+    padding:0 12px;
+    flex-direction:column;
+    gap:8px;
+  }
+  .zenith-brand{
+    position:static;
+    order:2;
+    align-self:flex-start;
+    margin-left:4px;
+    gap:8px;
+  }
+  .zenith-brand svg{width:24px;height:15px}
+  .zenith-brand-txt b{font-size:12px}
+  .zenith-brand-txt span{font-size:6.5px}
+  nav.pill{
+    order:1;
+    font-size:11px;
+    padding:4px 4px 4px 10px;
+  }
+  nav.pill svg{width:18px;margin-right:6px}
+  nav.pill a.nl{padding:6px 7px}
+  nav.pill a.qbtn{padding:6px 11px;margin-left:4px}
+
+  .scrimL,.zenith-atmo::after{display:none}
+  .scrim{display:block;height:70%}
+  #heroPlate,#heroCv{object-position:74% 50%}
+
+  .copy,.copyB{
+    left:6vw;
+    right:6vw;
+    top:auto;
+    bottom:9vh;
+    width:auto;
+    text-align:left;
+  }
+  .copyB{
+    bottom:164px;
+  }
+  .z-kicker{
+    justify-content:flex-start;
+    font-size:9.5px;
+    letter-spacing:.2em;
+    margin-bottom:10px;
+  }
+  .z-kicker::before{display:none}
+  .copyB p.s{
+    margin-left:0;
+    margin-top:12px;
+  }
+  .copyB .cta{
+    justify-content:flex-start;
+    flex-wrap:wrap;
+    font-size:12.5px;
+    gap:10px;
+    margin-top:16px;
+  }
+  .copy h1.split{font-size:max(30px,calc(58 * var(--u)))}
+  .copy p.s{
+    font-size:max(12.5px,calc(14 * var(--u)));
+    max-width:86vw;
+    margin-bottom:16px;
+  }
+  .cta .btn,.cta .z-btn-primary,.cta .z-btn-secondary{
+    padding:10px 16px;
+  }
+  .cta .z-play-ic{width:16px;height:16px}
+  .cta .z-play-ic svg{width:7px;height:7px}
+
+  .zenith-bar{
+    left:4vw;
+    right:4vw;
+    bottom:14px;
+    width:auto;
+    transform:translateY(14px);
+    grid-template-columns:repeat(2,1fr);
+    gap:10px 8px;
+    padding:12px;
+    border-radius:14px;
+  }
+  .zenith-bar.in{
+    transform:translateY(0);
+  }
+  .zenith-bar-item{
+    padding:2px 6px;
+    gap:8px;
+  }
+  .zenith-bar-item + .zenith-bar-item{border-left:0}
+  .zenith-bar-item:nth-child(2n){border-left:1px solid rgba(242,238,232,.14)}
+  .zenith-bar-item svg{width:17px;height:17px}
+  .zenith-bar-item span{font-size:10.5px;line-height:1.28}
+
+  #proof{padding:110px 6vw 50px}
+  #proof .srv-kicker{font-size:10.5px;margin-bottom:12px}
+  #proof .top{flex-direction:column;align-items:flex-start;gap:20px}
+  #proof h2{font-size:max(34px,calc(64 * var(--u)))}
+  #proof .top p{max-width:100%;font-size:max(13.5px,calc(14.5 * var(--u)))}
+  .services-grid{grid-template-columns:repeat(2,1fr);gap:24px 14px;margin-top:36px}
+  .srv-media{border-radius:10px}
+  .srv-meta{margin-top:12px}
+  .srv-num{font-size:10px}
+  .srv-card h3{font-size:17px}
+  .srv-card p{font-size:12.5px;margin-top:6px}
+
+  .slide{width:100vw}
+  .slide .txt{
+    left:7vw;
+    top:12vh;
+    transform:none;
+    width:86vw;
+  }
+  .slide h3{
+    font-size:max(34px,calc(64 * var(--u)));
+    margin:10px 0 14px;
+    min-height:auto;
+  }
+  .slide p{font-size:13px;max-width:100%}
+  .slide .more{margin-top:16px}
+  .slide .card{
+    left:7vw;
+    width:86vw;
+    top:auto;
+    bottom:8vh;
+    height:38vh;
+  }
+  .gal-arr{display:none}
+
+  .pintro{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:20px;
+    padding:110px 6vw 20px;
+  }
+  .pintro h2{font-size:max(32px,calc(60 * var(--u)))}
+  .pintro p{max-width:100%;font-size:max(13px,calc(14 * var(--u)))}
+  .proc{
+    display:flex;
+    flex-direction:column;
+    padding:0 6vw 42vh;
+  }
+  .pcol{
+    order:-1;
+    position:sticky;
+    top:64px;
+    height:0;
+    z-index:2;
+  }
+  .pcard{
+    position:relative;
+    top:0;
+    height:34vh;
+    margin-left:0;
+  }
+  .stage{
+    min-height:100vh;
+    padding-top:40vh;
+    max-width:100%;
+    justify-content:flex-start;
+  }
+  .stage h3{font-size:max(28px,calc(46 * var(--u)))}
+  .stage p{font-size:max(13px,calc(14.5 * var(--u)))}
+
+  #band h2{
+    left:6vw;
+    bottom:16vh;
+    font-size:max(38px,calc(92 * var(--u)));
+  }
+  #band .st{
+    left:6vw;
+    right:auto;
+    bottom:7vh;
+    text-align:left;
+  }
+  #band .st b{font-size:26px}
+  #band .img{background-position:80% 50%}
+}
+
+@media (max-width:560px){
+  .services-grid{grid-template-columns:1fr;gap:26px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ch,.fadeup,.ln > span{
+    opacity:1 !important;
+    filter:none !important;
+    transform:none !important;
+    transition:none !important;
+  }
+  .zenith-nav-wrap{
+    opacity:1 !important;
+    transform:none !important;
+    transition:none !important;
+  }
+  .zenith-bar:not(.in){
+    opacity:0;
+    pointer-events:none;
+  }
+  .copyB:not(.on){
+    opacity:0;
+    pointer-events:none;
+  }
+  #cells{display:none !important}
+}
+</style>
+</head>
+<body>
+
+<header class="zenith-nav-wrap" id="zenithNav">
+  <a href="#hero" class="zenith-brand" aria-label="Zenith Remodeling & Construction LLC">
+    <svg viewBox="0 0 36 22" fill="none" aria-hidden="true">
+      <path d="M2 16 18 4l16 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 18 18 10.5 28 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2 19.5h32" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".65"/>
+    </svg>
+    <span class="zenith-brand-txt">
+      <b>ZENITH</b>
+      <span>Remodeling &amp; Construction LLC</span>
+    </span>
+  </a>
+  <nav class="pill" aria-label="Primary">
+    <svg viewBox="0 0 26 14" fill="none" aria-hidden="true">
+      <path d="M2 11 13 3l11 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <a class="nl" href="#process">Process</a>
+    <a class="nl" href="#proof">Services</a>
+    <a class="nl" href="#gallery">Projects</a>
+    <a class="nl" href="#band">FAQ</a>
+    <a class="qbtn" href="#band">Get a Quote <span aria-hidden="true">→</span></a>
+  </nav>
+</header>
+
+<section id="hero">
+  <div class="stick">
+    <div class="media">
+      <img id="heroPlate" alt="Pencil-and-wash architectural sketch of a coastal concrete villa on a rocky sea cliff" decoding="async" fetchpriority="high">
+      <canvas id="heroCv"></canvas>
+    </div>
+    <canvas id="zenithLight"></canvas>
+    <div class="zenith-atmo" id="zenithAtmo"></div>
+    <div class="scrimL"></div>
+    <div class="scrim"></div>
+
+    <div class="copy copyA">
+      <p class="s fadeup">Custom homes, built for coastal living. Timeless design, natural materials, and a commitment to lasting quality.</p>
+      <h1 class="split">
+        <span class="l1">Walls of stone</span>
+        <span class="l2">and open sea —</span>
+      </h1>
+    </div>
+
+    <div class="copy copyB">
+      <div class="z-kicker fadeup">ZENITH REMODELING &amp; CONSTRUCTION LLC</div>
+      <h1 class="split">
+        <span class="l1">— and a home</span>
+        <span class="l2">that's <span class="w-acc">built</span> to stay.</span>
+      </h1>
+      <p class="s fadeup">From the first idea to the finishing details, we transform residential spaces into something extraordinary.</p>
+      <div class="cta fadeup">
+        <a class="btn z-btn-primary" href="#band">Request a Quote <span aria-hidden="true">→</span></a>
+        <a class="lnk z-btn-secondary" href="#gallery">
+          <span class="z-play-ic" aria-hidden="true">
+            <svg viewBox="0 0 10 10" fill="currentColor"><path d="M2.5 1.8 8.2 5 2.5 8.2Z"/></svg>
+          </span>
+          See Our Work
+        </a>
+      </div>
+    </div>
+
+    <div class="zenith-bar" id="zenithBar" aria-label="Services overview">
+      <div class="zenith-bar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/>
+        </svg>
+        <span>Full-Service<br>Residential Remodeling</span>
+      </div>
+      <div class="zenith-bar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 20 15 9"/><path d="m14 5 5 5"/><path d="M8.5 5.5 5 9l4.5 4.5"/><path d="m15 14 4 4"/>
+        </svg>
+        <span>Kitchen &amp; Bathroom<br>Renovations</span>
+      </div>
+      <div class="zenith-bar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3.5" y="13.5" width="8" height="6"/><rect x="11.5" y="13.5" width="9" height="6"/><rect x="7" y="7.5" width="10" height="6"/><path d="M10 3.5h4v4h-4z"/>
+        </svg>
+        <span>Interior &amp; Exterior<br>Transformations</span>
+      </div>
+      <div class="zenith-bar-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 21s-6-5.7-6-10.5a6 6 0 1 1 12 0C18 15.3 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/>
+        </svg>
+        <span>Phenix City, AL &amp;<br>Surrounding Areas</span>
+      </div>
+    </div>
+
+    <canvas class="cells" id="cells"></canvas>
+  </div>
+</section>
+
+<section id="proof">
+  <div class="eyebrow srv-kicker fadeup">Specialties</div>
+  <div class="top">
+    <h2 class="rv">
+      <span class="ln"><span>Full Service</span></span>
+      <span class="ln dim"><span>Residential <span class="acc">Remodeling.</span></span></span>
+    </h2>
+    <p class="fadeup">Full Scale Residential Remodeling — Kitchen, Bath, Exterior, Interior &amp; complete home transformations crafted with architectural precision.</p>
+  </div>
+  <div class="services-grid">
+    <article class="srv-card fadeup">
+      <div class="srv-media">
+        <img src="/src/assets/images/service_full_remodel_1797107286623.jpg" alt="Full scale residential living room remodel with oak ceiling beams and natural stone fireplace" referrerpolicy="no-referrer" loading="lazy">
+      </div>
+      <div class="srv-meta">
+        <span class="srv-num">01</span>
+        <h3>Full Scale Remodeling</h3>
+      </div>
+      <p>Complete structural and whole-home residential transformations tailored from floor plan to finish.</p>
+    </article>
+    <article class="srv-card fadeup">
+      <div class="srv-media">
+        <img src="/src/assets/images/service_kitchen_remodel_1797107286933.jpg" alt="Custom kitchen renovation with fluted white oak cabinetry and honed stone waterfall island" referrerpolicy="no-referrer" loading="lazy">
+      </div>
+      <div class="srv-meta">
+        <span class="srv-num">02</span>
+        <h3>Kitchen Renovations</h3>
+      </div>
+      <p>Custom millwork, stone islands, architectural lighting, and layouts built around daily living.</p>
+    </article>
+    <article class="srv-card fadeup">
+      <div class="srv-media">
+        <img src="/src/assets/images/service_bath_remodel_1797107286586.jpg" alt="Modern custom bathroom renovation with floating limestone vanity and walk-in glass shower" referrerpolicy="no-referrer" loading="lazy">
+      </div>
+      <div class="srv-meta">
+        <span class="srv-num">03</span>
+        <h3>Bath Renovations</h3>
+      </div>
+      <p>Custom stonework, walk-in showers, freestanding soaking tubs, and warm recessed lighting.</p>
+    </article>
+    <article class="srv-card fadeup">
+      <div class="srv-media">
+        <img src="/src/assets/images/service_exterior_interior_1797107286950.jpg" alt="Custom residential exterior and interior renovation with natural stone, cedar siding, and illuminated patio" referrerpolicy="no-referrer" loading="lazy">
+      </div>
+      <div class="srv-meta">
+        <span class="srv-num">04</span>
+        <h3>Exterior &amp; Interior</h3>
+      </div>
+      <p>Seamless indoor-outdoor living, custom facades, covered patios, siding, stonework, and additions.</p>
+    </article>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="stick">
+    <div class="track" id="galTrack"></div>
+    <button class="gal-arr prev" id="galPrev" aria-label="Previous project">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12.5 4 6.5 10l6 6"/>
+      </svg>
+    </button>
+    <button class="gal-arr next" id="galNext" aria-label="Next project">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7.5 4l6 6-6 6"/>
+      </svg>
+    </button>
+    <div class="prog"><i id="galProg"></i></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="pintro">
+    <h2 class="rv">
+      <span class="ln"><span>A skeleton becomes a home,</span></span>
+      <span class="ln dim"><span>one careful <span class="acc">stage at a time.</span></span></span>
+    </h2>
+    <p class="fadeup">We plan, build and finish in-house, so every stage is handed to the next by the same people who will hand you the keys.</p>
+  </div>
+  <div class="proc">
+    <div class="stages" id="procStages"></div>
+    <div class="pcol">
+      <div class="pcard" id="pcard">
+        <div class="lay" id="pInitLay"></div>
+        <div class="cap" id="pCap">Cliff House<br>Completed 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip"></div>
+
+<section id="band">
+  <div class="img" id="bandImg"></div>
+  <div class="shade"></div>
+  <div class="wash" id="bandWash"></div>
+  <h2 class="rv">
+    <span class="ln"><span>Cliff House</span></span>
+    <span class="ln"><span>Built for a higher life</span></span>
+  </h2>
+  <div class="st fadeup">
+    <b>140+</b>
+    <span>HOMES COMPLETED</span>
+  </div>
+</section>
+
+<script>
+(() => {
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  window.addEventListener('load', () => window.scrollTo(0, 0));
+  window.addEventListener('beforeunload', () => window.scrollTo(0, 0));
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isSmall = () => window.innerWidth <= 820 || window.innerHeight > window.innerWidth;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const smoothstep = (x) => x * x * (3 - 2 * x);
+
+  const CDN = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
+  const H = (u, w) => 'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=' + w + '&q=85';
+
+  const ASSETS = {
+    plate: H(CDN + 'hf_20261211_091429_cd32b187-b886-487e-a3bd-445c4f4c09cf.png', 2560),
+    gallery: H(CDN + 'hf_20261211_091400_d96c2f2d-88e6-4e09-8dca-34af356060e3.png', 1600),
+    process: H(CDN + 'hf_20261211_091403_907c1310-d2e2-4d83-9f67-623cd096170e.png', 1600),
+    band: H(CDN + 'hf_20261211_091407_3a5e19ff-1859-45a5-9215-a92b39bdf22b.png', 2560),
+    build: CDN + 'hf_20261211_103652_486a9bb0-be56-46eb-802b-06dc5a156977.mp4'
+  };
+
+  /* Sheet crop helper */
+  const CELL = 0.494, PITCH = 0.506;
+  function sizeCell(el, w, h, cell, url) {
+    if (url) el.style.backgroundImage = 'url("' + url + '")';
+    const S = Math.max(w, h) / CELL;
+    const x = -(cell[0] * PITCH * S) - (S * CELL - w) / 2;
+    const y = -(cell[1] * PITCH * S) - (S * CELL - h) / 2;
+    el.style.backgroundSize = S.toFixed(2) + 'px ' + S.toFixed(2) + 'px';
+    el.style.backgroundPosition = x.toFixed(2) + 'px ' + y.toFixed(2) + 'px';
+    el.style.backgroundRepeat = 'no-repeat';
+  }
+
+  /* Populate band background */
+  document.getElementById('bandImg').style.backgroundImage = 'url("' + ASSETS.band + '")';
+
+  /* Populate gallery slides */
+  const PROJECTS = [
+    {
+      num: '01',
+      l1: 'Kitchen',
+      l2: 'Remodel',
+      text: 'A full kitchen renovation featuring custom taupe raised-panel cabinetry, marble-veined countertops, stainless steel appliances, and warm wood-look plank flooring.',
+      img: '/assets/aistudio/project1_2d5bbf0c.jpg',
+      alt: 'Custom kitchen remodel with taupe raised-panel cabinetry, marble-veined countertops, and stainless steel appliances'
+    },
+    {
+      num: '02',
+      l1: 'Exterior',
+      l2: 'Porch',
+      text: 'A complete exterior and covered front porch renovation featuring charcoal-grey horizontal siding, crisp white columns and balustrades, black wrought-iron step rails, and finished masonry steps.',
+      img: '/src/assets/images/project_porch_exterior_1797107720738.jpg',
+      alt: 'Exterior and covered front porch remodel with grey horizontal siding, white columns and railings, and wrought-iron step handrails'
+    },
+    {
+      num: '03',
+      l1: 'Living',
+      l2: 'Space',
+      text: 'A complete interior living space renovation featuring rich dark-walnut wood-look plank flooring, fresh soft-grey paint, crisp white trim and baseboards, and updated brushed-nickel lighting.',
+      img: '/src/assets/images/project_interior_living_1797107946477.jpg',
+      alt: 'Interior living space remodel with dark-walnut plank flooring, soft-grey walls, white baseboards, and brushed-nickel ceiling fan'
+    },
+    {
+      num: '04',
+      l1: 'Cypress',
+      l2: 'Court',
+      text: 'A quiet courtyard villa with blue-grey shutters and hand-laid stone walls, restored and extended for a family.',
+      cell: [1, 1]
+    }
+  ];
+
+  const galTrack = document.getElementById('galTrack');
+  const slideEls = PROJECTS.map((p) => {
+    const s = document.createElement('div');
+    s.className = 'slide';
+    const cardHtml = p.img
+      ? '<div class="card"><img src="' + p.img + '" alt="' + (p.alt || (p.l1 + ' ' + p.l2)) + '" referrerpolicy="no-referrer" loading="lazy"></div>'
+      : '<div class="card"></div>';
+    s.innerHTML =
+      '<div class="txt">' +
+        '<div class="eyebrow">Project ' + p.num + ' / 04</div>' +
+        '<h3>' + p.l1 + '<br>' + p.l2 + '</h3>' +
+        '<hr>' +
+        '<p>' + p.text + '</p>' +
+        '<a class="more eyebrow" href="#process">View project \u2192</a>' +
+      '</div>' +
+      cardHtml;
+    galTrack.appendChild(s);
+    const card = s.querySelector('.card');
+    const h3 = s.querySelector('h3');
+    return {
+      el: s,
+      txt: s.querySelector('.txt'),
+      card,
+      h3,
+      lines: [p.l1, p.l2],
+      img: p.img || null,
+      cell: p.cell || null
+    };
+  });
+
+  /* Populate process stages */
+  const STAGES = [
+    {
+      badge: '01',
+      label: 'Stage / Design',
+      h1: 'It starts on paper,',
+      h2: 'not on the cliff.',
+      p: 'Surveys, structure and permits come first. We draw the house around the rock, the wind and the view before a single stake goes in.',
+      items: ['Site survey', 'Design & permits', 'Fixed price'],
+      cell: [0, 0],
+      cap1: 'Cliff House',
+      cap2: 'Site survey 2022'
+    },
+    {
+      badge: '02',
+      label: 'Stage / Structure',
+      h1: 'We get the bones',
+      h2: 'right first.',
+      p: 'Foundations anchored into the limestone, a concrete frame poured in stages and inspected at every floor.',
+      items: ['Foundations', 'Concrete frame', 'Roof & shell'],
+      cell: [1, 0],
+      cap1: 'Cliff House',
+      cap2: 'Shell complete 2023'
+    },
+    {
+      badge: '03',
+      label: 'Stage / Build',
+      h1: 'From foundation',
+      h2: 'to final detail.',
+      p: 'We manage every stage with precision and care — from site preparation and structural work to finishes that bring your home to life.',
+      items: ['Structure & shell', 'Interiors & finishes', 'Final handover'],
+      cell: [0, 1],
+      cap1: 'Cliff House',
+      cap2: 'Completed 2024'
+    },
+    {
+      badge: '04',
+      label: 'Stage / Handover',
+      h1: 'Done means',
+      h2: 'signed off.',
+      p: 'Snagging closed, certificates filed, keys handed over — and a ten-year structural warranty that starts the day you move in.',
+      items: ['Snagging & sign-off', 'Certificates & docs', 'Warranty & aftercare'],
+      cell: [1, 1],
+      cap1: 'Cliff House',
+      cap2: 'Handed over 2024'
+    }
+  ];
+
+  const procStages = document.getElementById('procStages');
+  const stageEls = STAGES.map((st) => {
+    const el = document.createElement('div');
+    el.className = 'stage';
+    el.innerHTML =
+      '<div class="badgeRow fadeup"><b>' + st.badge + '</b><span class="eyebrow">' + st.label + '</span></div>' +
+      '<h3 class="rv"><span class="ln"><span>' + st.h1 + '</span></span><span class="ln"><span>' + st.h2 + '</span></span></h3>' +
+      '<p class="fadeup">' + st.p + '</p>' +
+      '<ul class="fadeup">' + st.items.map((it) => '<li>' + it + '</li>').join('') + '</ul>';
+    procStages.appendChild(el);
+    return el;
+  });
+
+  const pcard = document.getElementById('pcard');
+  const pInitLay = document.getElementById('pInitLay');
+  const pCap = document.getElementById('pCap');
+  let activeStage = -1;
+  let currentCell = [0, 0];
+
+  function layoutSheets() {
+    for (const s of slideEls) {
+      if (!s.img && s.cell) {
+        sizeCell(s.card, s.card.clientWidth, s.card.clientHeight, s.cell, ASSETS.gallery);
+      }
+    }
+    const pw = pcard.clientWidth;
+    const ph = pcard.clientHeight;
+    const lays = pcard.querySelectorAll('.lay');
+    for (const lay of lays) {
+      const cell = lay.dataset.cell ? lay.dataset.cell.split(',').map(Number) : currentCell;
+      sizeCell(lay, pw, ph, cell, ASSETS.process);
+    }
+  }
+  pInitLay.dataset.cell = '0,0';
+  layoutSheets();
+
+  /* Character split for hero headlines */
+  const copyA = document.querySelector('.copyA');
+  const copyB = document.querySelector('.copyB');
+  function splitNodeChars(node) {
+    const children = Array.from(node.childNodes);
+    for (const child of children) {
+      if (child.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        for (const ch of child.textContent) {
+          const sp = document.createElement('span');
+          sp.className = 'ch';
+          sp.textContent = ch;
+          frag.appendChild(sp);
+        }
+        node.replaceChild(frag, child);
+      } else if (child.nodeType === 1) {
+        splitNodeChars(child);
+      }
+    }
+  }
+  function splitCopy(block) {
+    const lines = block.querySelectorAll('h1.split .l1, h1.split .l2');
+    lines.forEach((line) => splitNodeChars(line));
+  }
+  splitCopy(copyA);
+  splitCopy(copyB);
+
+  const timerMap = new WeakMap();
+  function charsIn(block, on) {
+    const prev = timerMap.get(block);
+    if (prev) prev.forEach((id) => clearTimeout(id));
+    const timers = [];
+    timerMap.set(block, timers);
+    const lines = block.querySelectorAll('h1.split .l1, h1.split .l2');
+    const fades = block.querySelectorAll('.fadeup');
+    if (!on) {
+      block.querySelectorAll('.ch').forEach((c) => c.classList.remove('in'));
+      fades.forEach((f) => f.classList.remove('in'));
+      return;
+    }
+    if (reduced) {
+      block.querySelectorAll('.ch').forEach((c) => c.classList.add('in'));
+      fades.forEach((f) => f.classList.add('in'));
+      return;
+    }
+    lines.forEach((line, li) => {
+      const chs = line.querySelectorAll('.ch');
+      chs.forEach((ch, i) => {
+        timers.push(setTimeout(() => ch.classList.add('in'), li * 30 + i * 8));
+      });
+    });
+    fades.forEach((f, k) => {
+      timers.push(setTimeout(() => f.classList.add('in'), 120 + k * 120));
+    });
+  }
+
+  /* IntersectionObserver for .rv and .fadeup outside hero */
+  if (!reduced) {
+    const statEls = Array.from(document.querySelectorAll('#proof .srv-card.fadeup'));
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target;
+        if (el.classList.contains('fadeup')) {
+          const idx = statEls.indexOf(el);
+          el.style.transitionDelay = (idx >= 0 ? (idx * 0.08 + 0.15) : 0.1) + 's';
+        }
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    }, { threshold: 0.25 });
+
+    document.querySelectorAll('.rv, .fadeup').forEach((el) => {
+      if (el.closest('#hero')) return;
+      io.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.rv, .fadeup, .ch').forEach((el) => el.classList.add('in'));
+  }
+
+  /* Staggered vertical bar load reveal */
+  const heroPlate = document.getElementById('heroPlate');
+  const cellsCv = document.getElementById('cells');
+  const cellsCtx = cellsCv.getContext('2d');
+  let introDone = reduced;
+
+  function sizeCellsCanvas() {
+    cellsCv.width = window.innerWidth;
+    cellsCv.height = window.innerHeight;
+  }
+  sizeCellsCanvas();
+
+  function drawCells(ms) {
+    const W = cellsCv.width;
+    const H = cellsCv.height;
+    const small = isSmall();
+    const GC = small ? 5 : 10;
+    const BAR = 280;
+    const STAG = small ? 90 : 52;
+    cellsCtx.clearRect(0, 0, W, H);
+    cellsCtx.fillStyle = '#F4EDE4';
+    for (let c = 0; c < GC; c++) {
+      const x = clamp((ms - c * STAG) / BAR, 0, 1);
+      const p = 0.5 - 0.5 * Math.cos(Math.PI * x);
+      if (p < 1) {
+        const x0 = Math.round((c * W) / GC);
+        const x1 = Math.round(((c + 1) * W) / GC);
+        const y0 = Math.round(p * H);
+        cellsCtx.fillRect(x0, y0, x1 - x0, H - y0);
+      }
+    }
+  }
+
+  if (reduced) {
+    cellsCv.style.display = 'none';
+    charsIn(copyA, true);
+  } else {
+    drawCells(0);
+    let revealStarted = false;
+    function startReveal() {
+      if (revealStarted) return;
+      revealStarted = true;
+      const small = isSmall();
+      const GC = small ? 5 : 10;
+      const BAR = 280;
+      const STAG = small ? 90 : 52;
+      const DUR = (GC - 1) * STAG + BAR;
+      setTimeout(() => { introDone = true; }, Math.max(0, 150 + DUR - 250));
+      setTimeout(() => { cellsCv.style.display = 'none'; }, 150 + DUR + 100);
+      setTimeout(() => {
+        const t0 = performance.now();
+        function step(now) {
+          const ms = now - t0;
+          drawCells(ms);
+          if (ms < DUR) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }, 150);
+    }
+    heroPlate.addEventListener('load', startReveal, { once: true });
+    heroPlate.addEventListener('error', startReveal, { once: true });
+    heroPlate.src = ASSETS.plate;
+    if (heroPlate.complete) startReveal();
+    setTimeout(startReveal, 2500);
+  }
+  if (reduced) heroPlate.src = ASSETS.plate;
+
+  /* Worker pipeline for build clip */
+  const build = {
+    slots: [],
+    avail: 0,
+    ready: false,
+    done: false
+  };
+
+  const MAX_BMPS = () => (isSmall() ? 48 : 96);
+  const bmps = new Map();
+  const decodingSet = new Set();
+  let inFlightBmps = 0;
+  let warmed60 = false;
+  let drawnA = -1, drawnB = -1;
+
+  function touchBmp(idx, bmp) {
+    if (bmps.has(idx)) bmps.delete(idx);
+    bmps.set(idx, bmp);
+    const cap = MAX_BMPS();
+    while (bmps.size > cap) {
+      let victim = null;
+      for (const k of bmps.keys()) {
+        if (k !== drawnA && k !== drawnB) {
+          victim = k;
+          break;
+        }
+      }
+      if (victim === null) break;
+      const old = bmps.get(victim);
+      bmps.delete(victim);
+      try { old.close(); } catch (_) {}
+    }
+  }
+
+  let curWantCenter = 0;
+  let curWantTarget = 0;
+  function getWantList() {
+    const out = [];
+    const seen = new Set();
+    const maxIdx = build.avail - 1;
+    const push = (i) => {
+      if (i >= 0 && i <= maxIdx && !seen.has(i)) {
+        seen.add(i);
+        out.push(i);
+      }
+    };
+    const cur = clamp(Math.round(curWantCenter), 0, Math.max(0, maxIdx));
+    const tgt = clamp(Math.round(curWantTarget), 0, Math.max(0, maxIdx));
+    push(cur);
+    const dir = tgt >= cur ? 1 : -1;
+    for (let i = cur; dir > 0 ? i <= tgt : i >= tgt; i += dir) push(i);
+    const ahead = isSmall() ? 16 : 30;
+    for (let k = 1; k <= ahead; k++) push(tgt + dir * k);
+    for (let k = 1; k <= 3; k++) push(cur - dir * k);
+    return out;
+  }
+
+  function pumpBitmaps() {
+    if (build.avail === 0) return;
+    const list = getWantList();
+    if (warmed60 && MAX_BMPS() >= 60) {
+      const seen = new Set(list);
+      for (let i = 0; i < 60 && i < build.avail; i++) {
+        if (!seen.has(i)) list.push(i);
+      }
+    }
+    for (const idx of list) {
+      if (inFlightBmps >= 6) break;
+      if (bmps.has(idx) || decodingSet.has(idx)) continue;
+      const blob = build.slots[idx];
+      if (!blob) continue;
+      decodingSet.add(idx);
+      inFlightBmps++;
+      createImageBitmap(blob).then((bmp) => {
+        inFlightBmps--;
+        decodingSet.delete(idx);
+        touchBmp(idx, bmp);
+        pumpBitmaps();
+      }).catch(() => {
+        inFlightBmps--;
+        decodingSet.delete(idx);
+        pumpBitmaps();
+      });
+    }
+  }
+
+  function startVideoDecode() {
+    if (typeof VideoDecoder === 'undefined') {
+      build.done = true;
+      return;
+    }
+    const decW = isSmall() ? 1280 : 1600;
+    const decH = isSmall() ? 720 : 900;
+
+    const encWorkerCode = `
+      let cv = null, ctx = null;
+      self.onmessage = async (e) => {
+        const { idx, bmp, w, h } = e.data;
+        try {
+          if (!cv || cv.width !== w || cv.height !== h) {
+            cv = new OffscreenCanvas(w, h);
+            ctx = cv.getContext('2d', { alpha: false });
+          }
+          ctx.drawImage(bmp, 0, 0, w, h);
+          bmp.close();
+          const blob = await cv.convertToBlob({ type: 'image/jpeg', quality: 0.88 });
+          self.postMessage({ idx, blob });
+        } catch (err) {
+          try { bmp.close(); } catch (_) {}
+          self.postMessage({ idx, err: String(err) });
+        }
+      };
+    `;
+
+    const mainWorkerCode = `
+      importScripts('https://unpkg.com/mp4box@0.5.2/dist/mp4box.all.min.js');
+      self.onmessage = async (e) => {
+        const { url, w, h, encCode } = e.data;
+        let encoders = [];
+        let fallbackCv = null, fallbackCtx = null;
+        try {
+          const encUrl = URL.createObjectURL(new Blob([encCode], { type: 'application/javascript' }));
+          for (let i = 0; i < 4; i++) encoders.push(new Worker(encUrl));
+        } catch (_) {
+          encoders = [];
+        }
+
+        const mp4 = MP4Box.createFile();
+        const pending = [];
+        let inflight = 0;
+        let outIdx = 0;
+        let streamDone = false;
+        let flushed = false;
+        let flushDone = false;
+        let finished = false;
+        let decoder = null;
+
+        function maybeFinish() {
+          if (!finished && streamDone && pending.length === 0 && !flushed && decoder && decoder.state === 'configured') {
+            flushed = true;
+            decoder.flush().then(() => {
+              flushDone = true;
+              maybeFinish();
+            }).catch(() => {
+              flushDone = true;
+              maybeFinish();
+            });
+          }
+          if (!finished && flushDone && inflight === 0) {
+            finished = true;
+            self.postMessage({ done: true });
+          }
+        }
+
+        function pump() {
+          if (!decoder || decoder.state !== 'configured') return;
+          while (pending.length > 0 && inflight <= 16 && decoder.decodeQueueSize <= 6) {
+            const s = pending.shift();
+            inflight++;
+            decoder.decode(new EncodedVideoChunk({
+              type: s.is_sync ? 'key' : 'delta',
+              timestamp: (1e6 * s.cts) / s.timescale,
+              duration: (1e6 * s.duration) / s.timescale,
+              data: s.data
+            }));
+          }
+          maybeFinish();
+        }
+
+        const onEncoded = (msg) => {
+          const { idx, blob } = msg.data;
+          inflight = Math.max(0, inflight - 1);
+          if (blob) self.postMessage({ idx, blob });
+          pump();
+        };
+        encoders.forEach((wkr) => { wkr.onmessage = onEncoded; });
+
+        decoder = new VideoDecoder({
+          output: async (frame) => {
+            const idx = outIdx++;
+            try {
+              const bmp = await createImageBitmap(frame);
+              frame.close();
+              if (encoders.length === 4) {
+                encoders[idx % 4].postMessage({ idx, bmp, w, h }, [bmp]);
+              } else {
+                if (!fallbackCv) {
+                  fallbackCv = new OffscreenCanvas(w, h);
+                  fallbackCtx = fallbackCv.getContext('2d', { alpha: false });
+                }
+                fallbackCtx.drawImage(bmp, 0, 0, w, h);
+                bmp.close();
+                const blob = await fallbackCv.convertToBlob({ type: 'image/jpeg', quality: 0.88 });
+                inflight = Math.max(0, inflight - 1);
+                self.postMessage({ idx, blob });
+                pump();
+              }
+            } catch (err) {
+              try { frame.close(); } catch (_) {}
+              inflight = Math.max(0, inflight - 1);
+              pump();
+            }
+          },
+          error: (err) => {
+            if (!finished) {
+              finished = true;
+              self.postMessage({ err: String(err) });
+            }
+          }
+        });
+        decoder.ondequeue = pump;
+
+        mp4.onReady = (info) => {
+          const track = info.videoTracks[0];
+          if (!track) {
+            self.postMessage({ err: 'no-video-track' });
+            return;
+          }
+          const trak = mp4.getTrackById(track.id);
+          let description;
+          for (const entry of trak.mdia.minf.stbl.stsd.entries) {
+            const box = entry.avcC || entry.hvcC || entry.vpcC || entry.av1C;
+            if (box) {
+              const stream = new DataStream(undefined, 0, DataStream.BIG_ENDIAN);
+              box.write(stream);
+              description = new Uint8Array(stream.buffer, 8, stream.position - 8);
+              break;
+            }
+          }
+          decoder.configure({
+            codec: track.codec,
+            codedWidth: track.video.width,
+            codedHeight: track.video.height,
+            description
+          });
+          mp4.setExtractionOptions(track.id, null, { nbSamples: 60 });
+          mp4.start();
+        };
+
+        mp4.onSamples = (_id, _user, samples) => {
+          for (const s of samples) pending.push(s);
+          pump();
+        };
+
+        mp4.onError = (err) => {
+          if (!finished) {
+            finished = true;
+            self.postMessage({ err: String(err) });
+          }
+        };
+
+        try {
+          const res = await fetch(url, { mode: 'cors' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          let offset = 0;
+          if (res.body && res.body.getReader) {
+            const reader = res.body.getReader();
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              const ab = value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength);
+              ab.fileStart = offset;
+              offset += ab.byteLength;
+              mp4.appendBuffer(ab);
+            }
+          } else {
+            const ab = await res.arrayBuffer();
+            ab.fileStart = 0;
+            mp4.appendBuffer(ab);
+          }
+          mp4.flush();
+          streamDone = true;
+          pump();
+        } catch (err) {
+          if (!finished) {
+            finished = true;
+            self.postMessage({ err: String(err) });
+          }
+        }
+      };
+    `;
+
+    try {
+      const workerUrl = URL.createObjectURL(new Blob([mainWorkerCode], { type: 'application/javascript' }));
+      const worker = new Worker(workerUrl);
+      worker.onmessage = (e) => {
+        const d = e.data;
+        if (d.blob !== undefined) {
+          build.slots[d.idx] = d.blob;
+          while (build.slots[build.avail]) build.avail++;
+          build.ready = build.avail > 4;
+          if (!warmed60 && build.avail >= 60) {
+            warmed60 = true;
+          }
+          pumpBitmaps();
+        } else if (d.done || d.err) {
+          build.done = true;
+          pumpBitmaps();
+          worker.terminate();
+        }
+      };
+      worker.onerror = () => {
+        build.done = true;
+      };
+      worker.postMessage({ url: ASSETS.build, w: decW, h: decH, encCode: encWorkerCode });
+    } catch (_) {
+      build.done = true;
+    }
+  }
+  startVideoDecode();
+
+  /* Hero frame logic */
+  const heroEl = document.getElementById('hero');
+  const heroCv = document.getElementById('heroCv');
+  const heroCtx = heroCv.getContext('2d', { alpha: false });
+  const scrimL = document.querySelector('.scrimL');
+
+  const zenithLightCv = document.getElementById('zenithLight');
+  const zenithLightCtx = zenithLightCv.getContext('2d');
+  const zenithAtmo = document.getElementById('zenithAtmo');
+  const zenithNav = document.getElementById('zenithNav');
+  const zenithBar = document.getElementById('zenithBar');
+
+  let tShow = 0;
+  let lastHeroNow = performance.now();
+  let lastDrawKey = '';
+  let heroCanvasVisible = false;
+  let copyAOn = false;
+  let copyBOn = false;
+  let copyBAt = 0;
+  let heroAnimDone = reduced;
+  let navRevealed = reduced;
+  let lightMix = reduced ? 1 : 0;
+  let lastFrameRect = null;
+
+  if (reduced) {
+    zenithNav.classList.add('in');
+  }
+
+  function getHeroMax() {
+    return Math.max(0, heroEl.offsetHeight - window.innerHeight);
+  }
+
+  function getMaxAllowedScroll() {
+    if (heroAnimDone) return Infinity;
+    if (!introDone) return 0;
+    return getHeroMax();
+  }
+
+  function clampToHero() {
+    if (heroAnimDone) return;
+    const maxY = getMaxAllowedScroll();
+    if (lenis) {
+      if (lenis.animatedScroll > maxY + 0.5 || window.scrollY > maxY) {
+        window.scrollTo(0, maxY);
+        lenis.setScroll(maxY);
+        lenis.reset();
+      } else if (lenis.targetScroll > maxY) {
+        lenis.scrollTo(maxY, { force: true, programmatic: false });
+      }
+    } else if (window.scrollY > maxY) {
+      window.scrollTo(0, maxY);
+    }
+  }
+
+  function sizeHeroCanvas() {
+    heroCv.width = window.innerWidth;
+    heroCv.height = window.innerHeight;
+    zenithLightCv.width = window.innerWidth;
+    zenithLightCv.height = window.innerHeight;
+    lastDrawKey = '';
+  }
+  sizeHeroCanvas();
+
+  function getFallbackFrameRect(ax) {
+    const cw = zenithLightCv.width;
+    const ch = zenithLightCv.height;
+    const iw = heroPlate.naturalWidth || 1600;
+    const ih = heroPlate.naturalHeight || 900;
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    return { dx: (cw - dw) * ax, dy: (ch - dh) * 0.5, dw, dh };
+  }
+
+  function drawRadialGlow(ctx, x, y, rx, ry, r, g, b, alpha) {
+    if (alpha <= 0.002) return;
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(1, ry / rx);
+    const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+    grad.addColorStop(0, 'rgba(' + r + ',' + g + ',' + b + ',' + alpha.toFixed(3) + ')');
+    grad.addColorStop(0.45, 'rgba(' + r + ',' + g + ',' + b + ',' + (alpha * 0.42).toFixed(3) + ')');
+    grad.addColorStop(1, 'rgba(' + r + ',' + g + ',' + b + ',0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(0, 0, rx, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  let lightCleared = true;
+  function drawZenithLight(now, m, ax) {
+    const cw = zenithLightCv.width;
+    const ch = zenithLightCv.height;
+    if (m <= 0.004) {
+      if (!lightCleared) {
+        zenithLightCtx.clearRect(0, 0, cw, ch);
+        lightCleared = true;
+      }
+      return;
+    }
+    lightCleared = false;
+    zenithLightCtx.clearRect(0, 0, cw, ch);
+
+    const rect = lastFrameRect || getFallbackFrameRect(ax);
+    const { dx, dy, dw, dh } = rect;
+    const pulse = reduced ? 1 : 0.96 + 0.04 * Math.sin(now * 0.0014);
+    const waterPulse = reduced ? 1 : 0.92 + 0.08 * Math.sin(now * 0.0019);
+
+    zenithLightCtx.save();
+    zenithLightCtx.globalCompositeOperation = 'screen';
+
+    // Golden-hour low horizon warmth from left
+    drawRadialGlow(zenithLightCtx, dx + 0.08 * dw, dy + 0.44 * dh, 0.36 * dw, 0.28 * dh, 255, 188, 114, 0.16 * m * pulse);
+
+    // House interior warm tungsten + architectural overhang downlights
+    drawRadialGlow(zenithLightCtx, dx + 0.34 * dw, dy + 0.33 * dh, 0.08 * dw, 0.045 * dh, 255, 198, 128, 0.20 * m * pulse);
+    drawRadialGlow(zenithLightCtx, dx + 0.40 * dw, dy + 0.35 * dh, 0.06 * dw, 0.04 * dh, 255, 190, 118, 0.16 * m * pulse);
+    drawRadialGlow(zenithLightCtx, dx + 0.34 * dw, dy + 0.46 * dh, 0.10 * dw, 0.06 * dh, 255, 186, 110, 0.22 * m * pulse);
+    drawRadialGlow(zenithLightCtx, dx + 0.26 * dw, dy + 0.46 * dh, 0.065 * dw, 0.045 * dh, 255, 182, 106, 0.16 * m * pulse);
+
+    // Subtle cliffside landscape & tree grazing uplights
+    const rockLights = [
+      [0.21, 0.56, 0.045, 0.032, 0.13],
+      [0.27, 0.61, 0.05, 0.035, 0.14],
+      [0.33, 0.63, 0.055, 0.038, 0.15],
+      [0.39, 0.60, 0.05, 0.034, 0.14],
+      [0.45, 0.56, 0.045, 0.032, 0.12],
+      [0.18, 0.50, 0.042, 0.032, 0.11]
+    ];
+    for (const [nx, ny, rx, ry, a] of rockLights) {
+      drawRadialGlow(zenithLightCtx, dx + nx * dw, dy + ny * dh, rx * dw, ry * dh, 248, 182, 110, a * m * pulse);
+    }
+
+    // Water reflections beneath the island and golden horizon
+    drawRadialGlow(zenithLightCtx, dx + 0.12 * dw, dy + 0.80 * dh, 0.08 * dw, 0.14 * dh, 255, 184, 110, 0.12 * m * waterPulse);
+    drawRadialGlow(zenithLightCtx, dx + 0.28 * dw, dy + 0.82 * dh, 0.05 * dw, 0.13 * dh, 255, 188, 116, 0.11 * m * waterPulse);
+    drawRadialGlow(zenithLightCtx, dx + 0.37 * dw, dy + 0.81 * dh, 0.05 * dw, 0.13 * dh, 255, 186, 114, 0.11 * m * waterPulse);
+
+    zenithLightCtx.restore();
+  }
+
+  function drawHeroFrame(f0, f1, mix, ax) {
+    const b0 = bmps.get(f0);
+    if (!b0) return false;
+    const b1 = bmps.get(f1);
+    const key = f0 + '|' + Math.round(mix * 100) + '|' + Math.round(ax * 1000) + '|' + (b1 ? 1 : 0) + '|' + heroCv.width + 'x' + heroCv.height;
+    if (key === lastDrawKey) return true;
+    lastDrawKey = key;
+
+    const cw = heroCv.width;
+    const ch = heroCv.height;
+    const iw = b0.width;
+    const ih = b0.height;
+    const scale = Math.max(cw / iw, ch / ih);
+    const dw = iw * scale;
+    const dh = ih * scale;
+    const dx = (cw - dw) * ax;
+    const dy = (ch - dh) * 0.5;
+    lastFrameRect = { dx, dy, dw, dh };
+
+    heroCtx.globalAlpha = 1;
+    heroCtx.drawImage(b0, dx, dy, dw, dh);
+    if (b1 && mix > 0.005) {
+      heroCtx.globalAlpha = mix;
+      heroCtx.drawImage(b1, dx, dy, dw, dh);
+      heroCtx.globalAlpha = 1;
+    }
+    drawnA = f0;
+    drawnB = b1 ? f1 : -1;
+    touchBmp(f0, b0);
+    if (b1) touchBmp(f1, b1);
+    return true;
+  }
+
+  function heroFrame(now) {
+    const dt = clamp((now - lastHeroNow) / 1000, 0, 0.05);
+    lastHeroNow = now;
+
+    const r = heroEl.getBoundingClientRect();
+    if (r.bottom < -100 && heroAnimDone) return;
+
+    const H_tot = heroEl.offsetHeight - window.innerHeight;
+    const raw = H_tot > 0 ? clamp(-r.top / H_tot, 0, 1) : 0;
+    const heroP = clamp(raw / 0.82, 0, 1);
+
+    const tTarget = heroP < 0.42
+      ? (6.0 * heroP) / 0.42
+      : 6.0 + (2.6 * (heroP - 0.42)) / 0.58;
+
+    const tAvail = build.done ? 99 : Math.max(0, (build.avail - 2) / 25);
+    const tGoal = Math.min(tTarget, tAvail);
+    const step = (tGoal - tShow) * (1 - Math.exp(-9 * dt));
+    tShow += clamp(step, -4 * dt, 4 * dt);
+    if (Math.abs(tGoal - tShow) < 0.002) tShow = tGoal;
+
+    const f = tShow * 25;
+    curWantCenter = f;
+    curWantTarget = tTarget * 25;
+    pumpBitmaps();
+
+    const travel = smoothstep(clamp((tShow - 6.0) / (8.6 - 6.0 - 0.6), 0, 1));
+    const ax = isSmall() ? 0.76 - 0.5 * travel : 0.72;
+
+    if (build.ready && tShow > 0.02) {
+      const i0 = Math.floor(f);
+      const i1 = i0 + 1;
+      const mix = f - i0;
+      const ok = drawHeroFrame(i0, i1, mix, ax);
+      if (ok && !heroCanvasVisible) {
+        heroCanvasVisible = true;
+        heroCv.style.opacity = '1';
+        heroPlate.style.visibility = 'hidden';
+      }
+    } else if (heroCanvasVisible && tShow <= 0.02) {
+      heroCanvasVisible = false;
+      heroCv.style.opacity = '0';
+      heroPlate.style.visibility = 'visible';
+    }
+
+    if (scrimL) {
+      const sOp = 1 - clamp((tShow - 1.2) / 2, 0, 1);
+      scrimL.style.opacity = sOp.toFixed(3);
+      scrimL.style.display = sOp <= 0 ? 'none' : '';
+    }
+
+    const a = 1 - clamp((heroP - 0.47) / 0.09, 0, 1);
+    copyA.style.opacity = a.toFixed(3);
+    copyA.style.filter = a < 1 ? 'blur(' + ((1 - a) * 6).toFixed(2) + 'px)' : 'none';
+
+    if (introDone && heroP < 0.44 && !copyAOn) {
+      copyAOn = true;
+      charsIn(copyA, true);
+    } else if (heroP > 0.56 && copyAOn) {
+      copyAOn = false;
+      charsIn(copyA, false);
+    }
+
+    if (heroP > 0.58 && !copyBOn) {
+      copyBOn = true;
+      copyBAt = now;
+      copyB.classList.add('on');
+      charsIn(copyB, true);
+    } else if (heroP <= 0.58 && copyBOn) {
+      copyBOn = false;
+      copyB.classList.remove('on');
+      charsIn(copyB, false);
+    }
+
+    let videoDone = false;
+    if (build.done && build.avail <= 4) {
+      videoDone = true;
+    } else if (build.done) {
+      const maxClipTime = Math.min(8.6, (build.avail - 1) / 25);
+      videoDone = tShow >= maxClipTime - 0.05;
+    } else {
+      videoDone = tShow >= 8.55;
+    }
+
+    if (!heroAnimDone) {
+      const copyBReady = copyBOn && (now - copyBAt >= 360);
+      if (introDone && heroP >= 0.99 && copyBReady && videoDone) {
+        heroAnimDone = true;
+        if (!navRevealed) {
+          navRevealed = true;
+          zenithNav.classList.add('in');
+        }
+      } else {
+        clampToHero();
+      }
+    }
+
+    const showPost = heroAnimDone && heroP > 0.58 && (tShow >= 8.2 || (build.done && build.avail <= 4));
+    const targetLight = showPost ? 1 : 0;
+    if (reduced) {
+      lightMix = targetLight;
+    } else {
+      lightMix += (targetLight - lightMix) * (1 - Math.exp(-3.2 * dt));
+      if (Math.abs(targetLight - lightMix) < 0.002) lightMix = targetLight;
+    }
+    zenithAtmo.style.opacity = lightMix.toFixed(3);
+    drawZenithLight(now, lightMix, ax);
+    zenithBar.classList.toggle('in', showPost);
+  }
+
+  /* Gallery frame & active slide scramble/count */
+  const galEl = document.getElementById('gallery');
+  const galProg = document.getElementById('galProg');
+  const galPrev = document.getElementById('galPrev');
+  const galNext = document.getElementById('galNext');
+  const GLYPHS = '!<>-_\\/[]{}=+*^?#ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  let activeSlide = -1;
+  let scrambleStart = 0;
+
+  function updateGalleryHeight() {
+    const W = window.innerWidth;
+    const H_win = window.innerHeight;
+    const pitch = isSmall() ? W : W * 0.8;
+    const travel = pitch * 3;
+    const total = isSmall() ? (H_win + travel) * 1.1 : H_win + travel;
+    galEl.style.height = total + 'px';
+    return { W, H_win, pitch, travel, total };
+  }
+
+  function renderScramble(slide, now) {
+    const elapsed = now - scrambleStart;
+    if (elapsed <= 340) {
+      const k = clamp(elapsed / 340, 0, 1);
+      const line1 = slide.lines[0];
+      const line2 = slide.lines[1];
+      const full = line1 + '\n' + line2;
+      const total = line1.length + line2.length;
+      let html = '';
+      let n = 0;
+      for (const ch of full) {
+        if (ch === '\n') {
+          html += '<br>';
+          continue;
+        }
+        if (n / total < k * 1.15 - 0.1) {
+          html += ch;
+        } else {
+          const g = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          html += '<span style="opacity:.55">' + g + '</span>';
+        }
+        n++;
+      }
+      slide.h3.innerHTML = html;
+      slide.h3.style.textShadow = ((1 - k) * 3).toFixed(2) + 'px 0 rgba(242,238,232,.35)';
+    } else if (slide.h3.style.textShadow !== 'none') {
+      slide.h3.innerHTML = slide.lines[0] + '<br>' + slide.lines[1];
+      slide.h3.style.textShadow = 'none';
+    }
+  }
+
+  function galleryFrame(now, force) {
+    const { W, H_win, pitch, travel, total } = updateGalleryHeight();
+    const r = galEl.getBoundingClientRect();
+    const span = total - H_win;
+    const p = span > 0 ? clamp(-r.top / span, 0, 1) : 0;
+
+    if (!force && (r.top > H_win + 100 || r.bottom < -100)) return;
+
+    const x = -p * travel;
+    const small = isSmall();
+    const rest = small ? W / 2 : W * 0.63;
+    const baseT = small ? '' : 'translateY(-50%) ';
+
+    for (let i = 0; i < slideEls.length; i++) {
+      const s = slideEls[i];
+      const sx = i * pitch + x;
+      s.el.style.transform = 'translate3d(' + sx.toFixed(2) + 'px,0,0)';
+
+      const cl = sx + s.card.offsetLeft + s.card.offsetWidth / 2;
+      const d = (cl - rest) / W;
+      const rot = clamp(d < 0 ? d * 120 : d * 70, -62, 32);
+      s.card.style.transformOrigin = d < 0 ? '100% 50%' : '0% 50%';
+      s.card.style.transform = baseT + 'perspective(' + (W * 0.9).toFixed(1) + 'px) rotateY(' + rot.toFixed(2) + 'deg)';
+
+      const op = clamp(1 - Math.abs(sx / pitch) * 1.1, 0.12, 1);
+      s.txt.style.opacity = op.toFixed(3);
+    }
+
+    galProg.style.width = (p * 100).toFixed(2) + '%';
+
+    const straddles = r.top <= H_win * 0.5 && r.bottom >= H_win * 0.5;
+    if (straddles) {
+      const nextActive = Math.round(p * 3);
+      if (nextActive !== activeSlide) {
+        if (activeSlide >= 0) {
+          const prevSlide = slideEls[activeSlide];
+          prevSlide.h3.innerHTML = prevSlide.lines[0] + '<br>' + prevSlide.lines[1];
+          prevSlide.h3.style.textShadow = 'none';
+        }
+        activeSlide = nextActive;
+        scrambleStart = now;
+      }
+      if (activeSlide >= 0 && !reduced) {
+        renderScramble(slideEls[activeSlide], now);
+      }
+      galPrev.classList.toggle('off', activeSlide <= 0);
+      galNext.classList.toggle('off', activeSlide >= 3);
+    }
+  }
+
+  /* Process frame & vertical wipe */
+  const procEl = document.getElementById('process');
+  function setStage(idx) {
+    if (idx === activeStage) return;
+    activeStage = idx;
+    const st = STAGES[idx];
+    currentCell = st.cell;
+    pCap.innerHTML = st.cap1 + '<br>' + st.cap2;
+
+    if (reduced) {
+      const lays = pcard.querySelectorAll('.lay');
+      lays.forEach((l, k) => { if (k > 0) l.remove(); });
+      lays[0].dataset.cell = st.cell.join(',');
+      sizeCell(lays[0], pcard.clientWidth, pcard.clientHeight, st.cell, ASSETS.process);
+      return;
+    }
+
+    const lay = document.createElement('div');
+    lay.className = 'lay wipe';
+    lay.dataset.cell = st.cell.join(',');
+    sizeCell(lay, pcard.clientWidth, pcard.clientHeight, st.cell, ASSETS.process);
+    pcard.insertBefore(lay, pCap);
+    requestAnimationFrame(() => requestAnimationFrame(() => lay.classList.add('go')));
+    setTimeout(() => {
+      const all = Array.from(pcard.querySelectorAll('.lay'));
+      for (const old of all) {
+        if (old !== lay && all.indexOf(old) < all.indexOf(lay)) old.remove();
+      }
+    }, 420);
+  }
+
+  function processFrame() {
+    const pr = procEl.getBoundingClientRect();
+    const H_win = window.innerHeight;
+    if (pr.top > H_win || pr.bottom < 0) return;
+    const mid = H_win * 0.5;
+    const small = isSmall();
+    let best = -1;
+    let bestDist = Infinity;
+    for (let i = 0; i < stageEls.length; i++) {
+      const sr = stageEls[i].getBoundingClientRect();
+      const pt = small ? sr.top + 0.7 * H_win : sr.top + sr.height * 0.5;
+      const dist = Math.abs(pt - mid);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+    if (best >= 0 && best !== activeStage) setStage(best);
+  }
+
+  /* Band frame */
+  const bandEl = document.getElementById('band');
+  const bandImg = document.getElementById('bandImg');
+  const bandWash = document.getElementById('bandWash');
+  function bandFrame() {
+    const r = bandEl.getBoundingClientRect();
+    const H_win = window.innerHeight;
+    if (r.top > H_win || r.bottom < 0) return;
+    bandImg.style.transform = 'translate3d(0,' + (r.top * 0.05).toFixed(2) + 'px,0)';
+    const wOp = 0.55 * (1 - clamp((H_win - r.top) / (H_win * 0.75), 0, 1));
+    bandWash.style.opacity = wOp.toFixed(3);
+  }
+
+  /* Resize handling */
+  galleryFrame(performance.now(), true);
+  window.addEventListener('resize', () => {
+    sizeCellsCanvas();
+    sizeHeroCanvas();
+    layoutSheets();
+    galleryFrame(performance.now(), true);
+    clampToHero();
+  });
+
+  window.addEventListener('scroll', clampToHero, { passive: true });
+
+  let lockTouchY = 0;
+  window.addEventListener('wheel', (e) => {
+    if (heroAnimDone) return;
+    const maxY = getMaxAllowedScroll();
+    if (e.deltaY > 0 && window.scrollY >= maxY - 1) {
+      e.preventDefault();
+      clampToHero();
+    }
+  }, { passive: false, capture: true });
+
+  window.addEventListener('touchstart', (e) => {
+    if (e.touches && e.touches[0]) lockTouchY = e.touches[0].clientY;
+  }, { passive: true, capture: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (heroAnimDone || !e.touches || !e.touches[0]) return;
+    const dy = lockTouchY - e.touches[0].clientY;
+    const maxY = getMaxAllowedScroll();
+    if (dy > 0 && window.scrollY >= maxY - 1) {
+      e.preventDefault();
+      clampToHero();
+    }
+  }, { passive: false, capture: true });
+
+  window.addEventListener('keydown', (e) => {
+    if (heroAnimDone) return;
+    const downKey = e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === 'End' || (e.key === ' ' && !e.shiftKey);
+    if (!downKey) return;
+    const maxY = getMaxAllowedScroll();
+    if (window.scrollY >= maxY - 1) {
+      e.preventDefault();
+      clampToHero();
+    } else if (e.key === 'End' || e.key === 'PageDown') {
+      e.preventDefault();
+      scrollToY(Math.min(maxY, window.scrollY + (e.key === 'End' ? maxY : window.innerHeight * 0.85)), 0.7);
+    }
+  }, { capture: true });
+
+  /* Lenis smooth scroll */
+  let lenis = null;
+  function scrollToY(y, dur = 1.1) {
+    const dest = heroAnimDone ? y : Math.min(y, getMaxAllowedScroll());
+    if (lenis) {
+      lenis.scrollTo(dest, { duration: dur });
+    } else {
+      window.scrollTo({ top: dest, behavior: reduced ? 'auto' : 'smooth' });
+    }
+  }
+
+  if (!reduced) {
+    const s = document.createElement('script');
+    s.src = 'https://unpkg.com/lenis@1.1.13/dist/lenis.min.js';
+    s.onload = () => {
+      if (window.Lenis) {
+        lenis = new window.Lenis({
+          lerp: 0.09,
+          wheelMultiplier: 1,
+          virtualScroll: (e) => {
+            if (heroAnimDone) return true;
+            const maxY = getMaxAllowedScroll();
+            if (e.deltaY > 0 && window.scrollY >= maxY - 1) {
+              if (e.event && e.event.cancelable) e.event.preventDefault();
+              return false;
+            }
+            return true;
+          }
+        });
+      }
+    };
+    document.head.appendChild(s);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      const target = id && document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      const top = target.getBoundingClientRect().top + window.scrollY;
+      scrollToY(top, 1.1);
+    });
+  });
+
+  function goSlide(delta) {
+    const { H_win, total } = updateGalleryHeight();
+    const span = total - H_win;
+    const galTop = galEl.getBoundingClientRect().top + window.scrollY;
+    const cur = activeSlide >= 0 ? activeSlide : Math.round(clamp((window.scrollY - galTop) / span, 0, 1) * 3);
+    const next = clamp(cur + delta, 0, 3);
+    scrollToY(galTop + (next / 3) * span, 1.1);
+  }
+  galPrev.addEventListener('click', () => goSlide(-1));
+  galNext.addEventListener('click', () => goSlide(1));
+
+  /* Main loop */
+  function loop(now) {
+    try { clampToHero(); } catch (_) {}
+    try { if (lenis) lenis.raf(now); } catch (_) {}
+    try { heroFrame(now); } catch (_) {}
+    try { galleryFrame(now); } catch (_) {}
+    try { processFrame(); } catch (_) {}
+    try { bandFrame(); } catch (_) {}
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
